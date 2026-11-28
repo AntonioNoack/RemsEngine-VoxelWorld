@@ -5,8 +5,10 @@ import me.anno.gpu.pipeline.PipelineStage
 import me.anno.gpu.shader.GPUShader
 import me.anno.gpu.texture.Clamping
 import me.anno.gpu.texture.Filtering
+import me.anno.gpu.texture.TextureCache
 import me.anno.gpu.texture.TextureLib
-import me.anno.remcraft.rendering.v2.BlockTexture.texture
+import me.anno.utils.OS.res
+import org.joml.Vector2i
 
 class TextureMaterial : Material() {
 
@@ -16,7 +18,9 @@ class TextureMaterial : Material() {
 
     override fun bind(shader: GPUShader) {
         super.bind(shader)
-        val tex = if (texture.isCreated()) texture else TextureLib.whiteTex2da
+
+        val array = TextureCache.getTextureArray(source, atlasTiles)
+        val tex = array ?: TextureLib.whiteTex2da
         tex.bind(shader, "diffuseMapArray", Filtering.NEAREST, Clamping.REPEAT)
     }
 
@@ -24,6 +28,9 @@ class TextureMaterial : Material() {
     override fun hashCode(): Int = 0
 
     companion object {
+        val atlasTiles = Vector2i(32, 32)
+        val source = res.getChild("textures/blocks/Blocks.png")
+
         val solid = TextureMaterial()
         val fluid = TextureMaterial().apply { pipelineStage = PipelineStage.TRANSPARENT }
     }

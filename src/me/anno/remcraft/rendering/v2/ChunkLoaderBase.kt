@@ -14,7 +14,6 @@ import me.anno.remcraft.block.BlockRegistry
 import me.anno.remcraft.block.BlockType
 import me.anno.remcraft.block.builder.DetailedBlockMesh32
 import me.anno.remcraft.block.types.DetailedBlockVisuals
-import me.anno.remcraft.rendering.v1.VisualDimension.Companion.chunkGenQueue
 import me.anno.remcraft.rendering.v2.ChunkIndex.decodeChunkIndex
 import me.anno.remcraft.rendering.v2.ChunkIndex.encodeChunkIndex
 import me.anno.remcraft.world.Chunk
@@ -23,6 +22,7 @@ import me.anno.remcraft.world.Index.sizeY
 import me.anno.remcraft.world.Index.sizeZ
 import me.anno.ui.UIColors
 import me.anno.utils.algorithms.ForLoop.forLoopSafely
+import me.anno.utils.hpc.ProcessingGroup
 import me.anno.utils.structures.arrays.IntArrayList
 import org.joml.AABBd
 import org.joml.Vector3i
@@ -60,6 +60,8 @@ abstract class ChunkLoaderBase<ChunkRenderer>(
 
         val solidFilter: BlockFilter = { a, b -> isSolid(a) && !isSolid(b) }
         val fluidFilter: BlockFilter = { a, b -> a.isFluid && b == BlockRegistry.Air }
+
+        val chunkGenQueue = ProcessingGroup("ChunkGen", 1f)
 
     }
 

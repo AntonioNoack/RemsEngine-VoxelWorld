@@ -6,7 +6,6 @@ import me.anno.ecs.Entity
 import me.anno.ecs.systems.Systems.registerSystem
 import me.anno.engine.OfficialExtensions
 import me.anno.engine.ui.ECSTreeView
-import me.anno.engine.ui.render.RenderMode
 import me.anno.engine.ui.render.SceneView
 import me.anno.engine.ui.render.SceneView.Companion.createSceneUI
 import me.anno.engine.ui.render.SceneView.Companion.testSceneWithUI
@@ -37,7 +36,9 @@ import speiger.primitivecollections.LongHashSet
 import kotlin.concurrent.thread
 import kotlin.system.exitProcess
 
-private val LOGGER = LogManager.getLogger("RenderingV2")
+private val LOGGER = LogManager.getLogger("RenderingV2").apply {
+    OfficialExtensions.initForTests() // for dimension...
+}
 
 val saveSystem = SaveLoadSystem("Remcraft")
 val dimension = SampleDimensions.perlin2dDim.apply {
@@ -131,41 +132,6 @@ fun main() {
     fun init(sceneView: SceneView) {
         val renderer = sceneView.renderView
         sceneView.editControls = RemcraftControls(player, dimension, renderer)
-    }
-
-    thread(name = "WatchDog") {
-        while (Time.frameIndex == 0) Thread.sleep(10)
-        var t0 = Time.nanoTime
-        var f0 = Time.frameIndex
-        while (!Engine.shutdown) {
-            val t1 = Time.nanoTime
-            if (t1 > t0 + 5e9) break
-            val f1 = Time.frameIndex
-            if (f1 > f0) {
-                f0 = f1
-                t0 = t1
-            }
-        }
-        if (!Engine.shutdown) {
-            LOGGER.warn("Got stuck")
-            unlockMouse()
-            try {
-                WindowManagement.updateWindows()
-            } catch (e: Exception) {
-            }
-            try {
-                for (window in GFX.windows) {
-                    val pointer = window.pointer
-                    if (pointer == INVALID_POINTER64) continue
-                    GLFW.glfwMakeContextCurrent(pointer)
-                    GLFW.glfwSetWindowShouldClose(pointer, true)
-                    GLFW.glfwDestroyWindow(pointer)
-                    window.pointer = 0L
-                }
-            } catch (e: Exception) {
-            }
-            exitProcess(-1)
-        }
     }
 
     if (false) {

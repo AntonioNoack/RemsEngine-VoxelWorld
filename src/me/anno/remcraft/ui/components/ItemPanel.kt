@@ -5,7 +5,6 @@ import me.anno.config.DefaultConfig.style
 import me.anno.ecs.components.mesh.material.Material
 import me.anno.gpu.GFX
 import me.anno.gpu.drawing.DefaultFonts.monospaceFont
-import me.anno.gpu.drawing.DrawTexts
 import me.anno.gpu.drawing.GFXx2D.getSize
 import me.anno.input.Key
 import me.anno.io.files.InvalidRef
@@ -166,15 +165,11 @@ class ItemPanel(val slot: ItemSlot, val index: Int) :
         }
 
         if (count > 1) {
-            canvas.custom {
-                val pbb = DrawTexts.pushBetterBlending(true)
-                canvas.drawText(
-                    x + width - 3, y + height, 0, monospaceFont, "${count}x",
-                    FrameTimings.textColor, background.originalColor.withAlpha(0),
-                    AxisAlignment.MAX, AxisAlignment.MAX
-                )
-                DrawTexts.popBetterBlending(pbb)
-            }
+            canvas.drawText(
+                x + width - 3, y + height, 0, monospaceFont, "${count}x",
+                FrameTimings.textColor, background.originalColor.withAlpha(0),
+                AxisAlignment.MAX, AxisAlignment.MAX
+            )
         }
     }
 }
