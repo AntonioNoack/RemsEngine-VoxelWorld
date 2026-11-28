@@ -2,6 +2,7 @@ package me.anno.remcraft
 
 import me.anno.Build
 import me.anno.ecs.Entity
+import me.anno.engine.OfficialExtensions
 import me.anno.engine.ui.render.SceneView.Companion.testSceneWithUI
 import me.anno.extensions.mods.Mod
 import me.anno.io.saveable.Saveable.Companion.registerCustomClass
@@ -43,6 +44,7 @@ class RemcraftMod : Mod() {
         @JvmStatic
         fun main(args: Array<String>) {
             Build.isDebug = false
+            OfficialExtensions.initForTests()
             val scene = Entity("Scene")
             scene.addChild(VisualDimension())
             testSceneWithUI("Remcraft", scene)

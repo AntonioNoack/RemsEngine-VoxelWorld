@@ -10,7 +10,7 @@ import me.anno.remcraft.block.shapes.LayerBlock
 import me.anno.remcraft.block.shapes.SlabBlock
 import me.anno.utils.Color.black
 import me.anno.utils.Color.withAlpha
-import kotlin.test.assertTrue
+import me.anno.utils.assertions.assertTrue
 
 object BlockRegistry {
 

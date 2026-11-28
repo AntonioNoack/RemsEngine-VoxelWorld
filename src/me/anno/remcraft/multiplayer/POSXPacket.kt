@@ -80,7 +80,7 @@ class POSXPacket : POS1Packet("POSX") {
             packet.rz = rot.z
             packet.rw = rot.w
             packet.entity = client?.randomId?.toLong() ?: 0L
-            packet.localTime = Time.gameTimeN
+            packet.localTime = Time.gameTimeNanos
             // println("sent $pos for ${player.name}")
             return packet
         }

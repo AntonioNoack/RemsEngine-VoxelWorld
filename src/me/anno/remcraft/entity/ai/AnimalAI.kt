@@ -1,6 +1,7 @@
 package me.anno.remcraft.entity.ai
 
 import me.anno.Time
+import me.anno.engine.debug.DebugArrow
 import me.anno.engine.debug.DebugLine
 import me.anno.engine.debug.DebugShapes
 import me.anno.maths.Maths
@@ -51,8 +52,8 @@ object AnimalAI {
         val dirY = (pathFinding.getY(target) - pos.y).toFloat()
         val dirZ = (pathFinding.getZ(target) - pos.z).toFloat()
 
-        DebugShapes.debugArrows.add(
-            DebugLine(
+        DebugShapes.showDebugArrow(
+            DebugArrow(
                 pos, Vector3d(pos).add(dirX, dirY, dirZ),
                 UIColors.midOrange, 0f
             )

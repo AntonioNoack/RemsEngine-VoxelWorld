@@ -5,7 +5,7 @@ import me.anno.ecs.Transform
 import me.anno.ecs.components.mesh.MeshComponent
 import me.anno.engine.Events.addEvent
 import me.anno.engine.debug.DebugAABB
-import me.anno.engine.debug.DebugLine
+import me.anno.engine.debug.DebugArrow
 import me.anno.engine.debug.DebugRay
 import me.anno.engine.debug.DebugShapes
 import me.anno.engine.raycast.RayQuery
@@ -51,6 +51,7 @@ import me.anno.ui.base.components.AxisAlignment
 import me.anno.ui.base.groups.PanelListX
 import me.anno.ui.base.groups.PanelListY
 import me.anno.ui.base.text.TextPanel
+import me.anno.ui.canvas.Canvas
 import me.anno.utils.Color
 import me.anno.utils.Color.toVecRGBA
 import me.anno.utils.Color.withAlpha
@@ -168,11 +169,11 @@ class RemcraftControls(
         zoom(2f / renderView.radius)
     }
 
-    override fun draw(x0: Int, y0: Int, x1: Int, y1: Int) {
-        super.draw(x0, y0, x1, y1)
+    override fun draw(canvas: Canvas) {
+        super.draw(canvas)
         drawCrosshair()
         if (inventoryUI.isVisible) {
-            drawDraggedItem(window, inventoryBar1.height)
+            drawDraggedItem(window, canvas, inventoryBar1.height)
         }
     }
 
@@ -216,7 +217,7 @@ class RemcraftControls(
         val query = hoverResult ?: return
 
         if (false) DebugShapes.showDebugArrow(
-            DebugLine(
+            DebugArrow(
                 Vector3d(q.start),
                 Vector3d(q.result.positionWS), -1, 5f
             )

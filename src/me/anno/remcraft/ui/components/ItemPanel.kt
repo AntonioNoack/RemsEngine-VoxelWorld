@@ -6,7 +6,6 @@ import me.anno.ecs.components.mesh.material.Material
 import me.anno.gpu.GFX
 import me.anno.gpu.drawing.DefaultFonts.monospaceFont
 import me.anno.gpu.drawing.DrawTexts
-import me.anno.gpu.drawing.DrawTexts.drawText
 import me.anno.gpu.drawing.GFXx2D.getSize
 import me.anno.input.Key
 import me.anno.io.files.InvalidRef
@@ -26,6 +25,7 @@ import me.anno.remcraft.ui.controls.RemcraftControls.Companion.inHandSlot
 import me.anno.ui.Window
 import me.anno.ui.base.buttons.TextButton.Companion.drawButtonBorder
 import me.anno.ui.base.components.AxisAlignment
+import me.anno.ui.canvas.Canvas
 import me.anno.ui.debug.FrameTimings
 import me.anno.ui.utils.ThumbnailPanel
 import me.anno.utils.Color.black
@@ -78,7 +78,7 @@ class ItemPanel(val slot: ItemSlot, val index: Int) :
         private val dragged = player.inventory[PlayerEntity.EDIT_SLOT]
         private val sample = ItemPanel(dragged, PlayerEntity.EDIT_SLOT)
 
-        fun drawDraggedItem(window: Window?, w: Int) {
+        fun drawDraggedItem(window: Window?, canvas: Canvas, w: Int) {
             val dragCount = dragged.count
             if (dragCount <= 0 || dragged.type == BlockRegistry.Air) return
             val ws = window?.windowStack ?: return
@@ -90,7 +90,10 @@ class ItemPanel(val slot: ItemSlot, val index: Int) :
             val y0 = my - dx
             sample.setPosSize(x0, y0, w, w)
             sample.onUpdate()
-            sample.draw(x0, y0, x0 + w, y0 + w)
+
+            canvas.clip2(x0, y0, x0 + w, y0 + w) {
+                sample.draw(canvas)
+            }
         }
     }
 
@@ -143,33 +146,35 @@ class ItemPanel(val slot: ItemSlot, val index: Int) :
         dragged.moveFrom(slot, moved)
     }
 
-    override fun draw(x0: Int, y0: Int, x1: Int, y1: Int) {
+    override fun draw(canvas: Canvas) {
         val count = slot.count
-        drawBackground(x0, y0, x1, y1)
-        if (count > 0) drawImage()
+        drawBackground(canvas)
+        if (count > 0) drawImage(canvas)
 
         if (isSelected) {
             drawButtonBorder(
-                rightColor, bottomColor, leftColor, topColor,
+                canvas, rightColor, bottomColor, leftColor, topColor,
                 player.gameMode != GameMode.SPECTATOR,
                 borderSize, count > 0 && isPressed
             )
         } else {
             drawButtonBorder(
-                leftColor, topColor, rightColor, bottomColor,
+                canvas, leftColor, topColor, rightColor, bottomColor,
                 player.gameMode != GameMode.SPECTATOR,
                 borderSize, count > 0 && isPressed
             )
         }
 
         if (count > 1) {
-            val pbb = DrawTexts.pushBetterBlending(true)
-            drawText(
-                x + width - 3, y + height, 0, monospaceFont, "${count}x",
-                FrameTimings.textColor, background.originalColor.withAlpha(0),
-                AxisAlignment.MAX, AxisAlignment.MAX
-            )
-            DrawTexts.popBetterBlending(pbb)
+            canvas.custom {
+                val pbb = DrawTexts.pushBetterBlending(true)
+                canvas.drawText(
+                    x + width - 3, y + height, 0, monospaceFont, "${count}x",
+                    FrameTimings.textColor, background.originalColor.withAlpha(0),
+                    AxisAlignment.MAX, AxisAlignment.MAX
+                )
+                DrawTexts.popBetterBlending(pbb)
+            }
         }
     }
 }

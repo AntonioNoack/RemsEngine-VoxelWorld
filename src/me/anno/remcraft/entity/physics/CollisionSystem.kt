@@ -4,6 +4,7 @@ import me.anno.Time
 import me.anno.ecs.Component
 import me.anno.ecs.System
 import me.anno.ecs.systems.OnUpdate
+import me.anno.engine.debug.DebugArrow
 import me.anno.engine.debug.DebugLine
 import me.anno.engine.debug.DebugShapes
 import me.anno.graph.octtree.KdTreePairs.queryPairs
@@ -174,9 +175,9 @@ object CollisionSystem : System(), OnUpdate {
             val vz = railSpace.transformPosition(Vector3d().apply { z = 1.0 })
 
             val dt = 0f
-            DebugShapes.showDebugArrow(DebugLine(v0, vx, UIColors.axisXColor, dt))
-            DebugShapes.showDebugArrow(DebugLine(v0, vy, UIColors.axisYColor, dt))
-            DebugShapes.showDebugArrow(DebugLine(v0, vz, UIColors.axisZColor, dt))
+            DebugShapes.showDebugArrow(DebugArrow(v0, vx, UIColors.axisXColor, dt))
+            DebugShapes.showDebugArrow(DebugArrow(v0, vy, UIColors.axisYColor, dt))
+            DebugShapes.showDebugArrow(DebugArrow(v0, vz, UIColors.axisZColor, dt))
         }
 
         val railSpaceInv = railSpace.invert(Matrix4x3())

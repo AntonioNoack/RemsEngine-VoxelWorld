@@ -92,7 +92,7 @@ class Chunk : Saveable(), ICacheData {
         for (i in blockUpdates.indices) {
             processBlockUpdate(blockUpdates[i])
         }
-        blockUpdates.removeBetween(0, size0)
+        blockUpdates.removeRange(0, size0)
     }
 
     /**

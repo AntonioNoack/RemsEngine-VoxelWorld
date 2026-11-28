@@ -4,6 +4,7 @@ import me.anno.gpu.drawing.DefaultFonts.monospaceFont
 import me.anno.ui.Panel
 import me.anno.ui.Style
 import me.anno.ui.base.components.AxisAlignment
+import me.anno.ui.canvas.Canvas
 
 class ArmorPanel(style: Style) : Panel(style) {
 
@@ -21,7 +22,7 @@ class ArmorPanel(style: Style) : Panel(style) {
         makeBackgroundTransparent()
     }
 
-    override fun draw(x0: Int, y0: Int, x1: Int, y1: Int) {
+    override fun draw(canvas: Canvas) {
 
     }
 

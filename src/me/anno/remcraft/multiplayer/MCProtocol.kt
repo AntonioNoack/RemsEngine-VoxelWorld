@@ -44,7 +44,7 @@ object MCProtocol {
 
         // timeout after failure
         val data = player.networkData
-        if (abs(Time.gameTimeN - data.lastFailed) < 1e9) return
+        if (abs(Time.gameTimeNanos - data.lastFailed) < 1e9) return
 
         data.players.getOrPut(player.name) { createPlayer(player.name, entities, player) }
 
@@ -94,7 +94,7 @@ object MCProtocol {
             }
 
         } catch (e: IOException) {
-            data.lastFailed = Time.gameTimeN
+            data.lastFailed = Time.gameTimeNanos
             e.printStackTrace()
             stop(data)
         }

@@ -1,5 +1,6 @@
 package me.anno.remcraft.entity.ai
 
+import me.anno.engine.debug.DebugArrow
 import me.anno.engine.debug.DebugLine
 import me.anno.engine.debug.DebugPoint
 import me.anno.engine.debug.DebugShapes
@@ -194,7 +195,7 @@ class PathFinding(val halfExtents: Vector3f) {
         for (i in vertices.indices) {
             val pos = vertices[i]
             DebugShapes.showDebugPoint(DebugPoint(pos, color, 0f))
-            if (i > 0) DebugShapes.showDebugArrow(DebugLine(vertices[i - 1], pos, color, 0f))
+            if (i > 0) DebugShapes.showDebugArrow(DebugArrow(vertices[i - 1], pos, color, 0f))
         }
     }
 

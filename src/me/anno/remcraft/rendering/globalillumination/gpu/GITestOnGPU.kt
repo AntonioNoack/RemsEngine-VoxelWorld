@@ -89,7 +89,7 @@ fun IntArrayList.add(xy: Int, zs: Int, color: Int, unused: Int) {
     add(unused)
 }
 
-val IntToIntHashMap.capacity get() = content.mask + 1
+val IntToIntHashMap.capacity get() = mask + 1
 
 const val BARRIER_BITS =
     GL_SHADER_STORAGE_BARRIER_BIT or
@@ -101,13 +101,13 @@ fun pushMap(chunkData: IntArrayList, map: IntToIntHashMap): Int {
     val capacity = map.capacity
     chunkData.ensureExtra(capacity * 2 + 1)
     chunkData.add(capacity)
-    val keys = map.content.keys
-    val values = map.content.values
+    val keys = map.keys
+    val values = map.values
     for (i in 0 until capacity) {
-        chunkData.add(keys[i].toInt())
+        chunkData.add(keys[i])
     }
     for (i in 0 until capacity) {
-        chunkData.add(values[i].toInt())
+        chunkData.add(values[i])
     }
     return offset
 }
