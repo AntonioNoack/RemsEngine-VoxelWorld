@@ -1,18 +1,10 @@
 package me.anno.remcraft.rendering.v2
 
-import me.anno.Engine
-import me.anno.Time
 import me.anno.ecs.Entity
 import me.anno.ecs.systems.Systems.registerSystem
 import me.anno.engine.OfficialExtensions
 import me.anno.engine.ui.ECSTreeView
-import me.anno.engine.ui.render.SceneView
 import me.anno.engine.ui.render.SceneView.Companion.createSceneUI
-import me.anno.engine.ui.render.SceneView.Companion.testSceneWithUI
-import me.anno.gpu.GFX
-import me.anno.gpu.GFX.INVALID_POINTER64
-import me.anno.gpu.WindowManagement
-import me.anno.input.MouseLock.unlockMouse
 import me.anno.remcraft.block.BlockRegistry
 import me.anno.remcraft.block.BlockUpdateSystem
 import me.anno.remcraft.coasters.Minecart
@@ -31,10 +23,7 @@ import me.anno.ui.editor.PropertyInspector
 import org.apache.logging.log4j.LogManager
 import org.joml.Vector3d
 import org.joml.Vector3i
-import org.lwjgl.glfw.GLFW
 import speiger.primitivecollections.LongHashSet
-import kotlin.concurrent.thread
-import kotlin.system.exitProcess
 
 private val LOGGER = LogManager.getLogger("RenderingV2").apply {
     OfficialExtensions.initForTests() // for dimension...
@@ -129,35 +118,17 @@ fun main() {
     scene.add(chunkLoader)
     scene.add(createLighting())
 
-    fun init(sceneView: SceneView) {
-        val renderer = sceneView.renderView
-        sceneView.editControls = RemcraftControls(player, dimension, renderer)
-    }
-
-    if (false) {
-        testSceneWithUI("RemCraft", scene) { sceneView ->
-            init(sceneView)
+    testUI3("RemCraft") {
+        val ui = createSceneUI(scene) {
+            val renderer = it.renderView
+            it.editControls = RemcraftControls(player, dimension, renderer)
         }
-    } else {
-        testUI3("RemCraft") {
-            // todo bug: why is nothing being rendered???
-            lateinit var sv: SceneView
-            val ui = createSceneUI(scene) { init(it); sv = it }
-            /*Systems.world = scene
-            ECSSceneTabs.open(ECSSceneTab(scene.ref, PlayMode.EDITING), true)
-            PrefabInspector.currentInspector = PrefabInspector(scene.ref)
-            val sceneView = SceneView(RenderView1(PlayMode.EDITING, scene, style), style)
-            init(sceneView)
-            sceneView*/
-
-            // todo why is ECSSceneTabs required for things to be rendered???
-            ui.forAllPanels { panel ->
-                if (panel is PanelList) {
-                    panel.children.removeIf { child -> child is PropertyInspector || child is ECSTreeView }
-                }
+        // todo why is ECSSceneTabs required for things to be rendered???
+        ui.forAllPanels { panel ->
+            if (panel is PanelList) {
+                panel.children.removeIf { child -> child is PropertyInspector || child is ECSTreeView }
             }
-            ui
-
         }
+        ui
     }
 }
